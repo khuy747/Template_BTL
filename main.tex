@@ -1,0 +1,126 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{siunitx}
+\usepackage{pgfplots}
+\usepackage{empheq}
+\usepackage{float}
+\usepackage{xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{intersections}
+\usepgfplotslibrary{fillbetween}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{amssymb}
+\usepackage{indentfirst}
+\newtcolorbox{qst}[1]{
+colback=blue!10, enhanced, title=Định nghĩa, attach boxed title to top left={xshift=-3mm},boxrule=0pt,right skip=0cm,breakable,fonttitle=\bfseries,toprule=0pt,bottomrule=0pt,rightrule=0pt,leftrule=4pt,arc=0mm,skin=enhancedlast jigsaw,sharp corners,colframe=gre,colbacktitle=gre,
+}
+\newtcolorbox{bt}[1]{%
+  enhanced,
+  title={#1},
+	attach boxed title to top left={xshift=-4mm},boxrule=0pt,after skip=1cm,before skip=1cm,right skip=0cm,breakable,fonttitle=\bfseries,toprule=0pt,bottomrule=0pt,rightrule=0pt,leftrule=4pt,arc=0mm,skin=enhancedlast jigsaw,sharp corners,colframe=gree',colbacktitle=gre',boxed title style={
+		frame code={ 
+			\fill[gre'](frame.south west)--(frame.north west)--(frame.north east)--([xshift=3mm]frame.east)--(frame.south east)--cycle;
+			\draw[line width=1mm,gre']([xshift=2mm]frame.north east)--([xshift=5mm]frame.east)--([xshift=2mm]frame.south east);
+			
+			\draw[line width=1mm,gre']([xshift=5mm]frame.north east)--([xshift=8mm]frame.east)--([xshift=5mm]frame.south east);
+			\fill[violet!85!black](frame.south west)--+(4mm,-2mm)--+(4mm,2mm)--cycle;
+		}
+	}
+}
+\definecolor{gre}{RGB}{0, 71, 171}   % xanh đậm
+\definecolor{gree}{RGB}{173, 216, 230} % xanh nhạt
+\definecolor{gre'}{RGB}{110, 40, 180}   
+\definecolor{gree'}{RGB}{200, 145, 255} 
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.5em}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\usetikzlibrary{calc}
+\geometry{top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm}
+\addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}\setlength{\parindent}{2em}
+
+\begin{document}
+\begin{titlepage}
+   \input{Khung}
+\end{titlepage}
+\newpage
+\pagenumbering{gobble}
+% --- CẤU HÌNH HEADER CHUẨN MẪU 2 ---
+\setlength{\headheight}{1cm} % Tăng chiều cao header để chứa vừa logo
+
+\fancyhead[L]{\footnotesize%
+    \begin{tabular}{ @{} m{1.5cm} @{} m{12cm} } % Cột 1: Logo (rộng 1.5cm), Cột 2: Chữ (rộng 12cm)
+        % LOGO
+        \includegraphics[height=1.2cm]{pic/bklogo.png} 
+        & 
+        % CHỮ BÊN CẠNH
+        \text{Trường đại học Bách khoa - ĐHQG TPHCM}          % Dòng 2 thường
+    \end{tabular}
+}
+\fancyhead[R]{\footnotesize \text{BTL - Phương pháp tính}}
+\section*{Danh sách thành viên}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.5} % tăng khoảng cách giữa các hàng
+\begin{tabular}{|p{0.9cm}|p{4cm}|p{1.5cm}|p{7cm}|}
+\hline
+\textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Công việc} \\ 
+\hline
+1 & Thôi Kiến Huy & 2510657 & Soạn văn bản, trưởng nhóm và Phụ lục \\ 
+\hline
+2 & Huỳnh Ngọc Khải & 2510661 & Ý nghĩa hình học của tích phân xác định và thuyết trình \\ 
+\hline
+3 & Trương Gia Huy & 2510658  & Giải bài tập và check lỗi\\ 
+\hline
+4 & Nguyễn Tấn Kha & 2510659 & Tổng Riemann và thuyết trình \\ 
+\hline
+5 & Đặng Đình Khải & 2510660 & Tích phân xác định và thuyết trình \\ 
+\hline
+6 & Phan Thái Gia Huy & 2510656 & Tích phân giữa 2 đường cong và thuyết trình \\ 
+\hline
+7 & Phan Huy Khải & 2510662 & Giải bài tập và check lỗi\\
+\hline 
+\end{tabular}
+\end{table}
+\newpage
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\addcontentsline{toc}{section}{Danh sách thành viên}
+\newpage
+\section*{Lời mở đầu}
+\addcontentsline{toc}{section}{Lời mở đầu}
+\section{Cơ sở lý thuyết}
+\subsection{Tổng Riemann}
+\subsubsection{Định nghĩa tổng Riemann}
+\subsubsection{Các dạng tổng Riemann}
+\subsection{Tích phân xác định}
+\subsubsection{Định nghĩa tích phân xác định}
+\subsubsection{Ý nghĩa hình học của tích phân xác định}
+\subsection{Diện tích giữa 2 đường cong}
+\subsubsection{Định nghĩa diện tích giữa 2 đường cong}
+\section{Giải các bài tập ví dụ sách Calculus chương 6.1}
+
+\section{Phụ lục}
+\newpage
+
+\section*{Kết luận}
+\addcontentsline{toc}{section}{Kết luận}
+
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\clearpage
+\end{document}
